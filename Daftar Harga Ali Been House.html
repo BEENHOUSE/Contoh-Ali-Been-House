@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login dan Daftar Harga Ali Been House Jewelry</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f0f2f5;
+    }
+    #login-form, #price-list {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+    }
+    #error-msg {
+      color: red;
+      margin-top: -15px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    #logout-btn {
+      margin-top: 20px;
+      background-color: #dc3545;
+    }
+    #logout-btn:hover {
+      background-color: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+
+<div id="login-form">
+  <h2>Login Ali Been House Jewelry</h2>
+  <input type="text" id="username" placeholder="Username" />
+  <input type="password" id="password" placeholder="Password" />
+  <button onclick="login()">Login</button>
+  <p id="error-msg"></p>
+</div>
+
+<div id="price-list" style="display:none;">
+  <h2>Daftar Harga Ali Been House Jewelry</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Name</th>
+        <th>Weight</th>
+        <th>Shape</th>
+        <th>Comment</th>
+        <th>Origin</th>
+        <th>Memo</th>
+        <th>Carat Price</th>
+        <th>Price</th>
+        <th>Buy Back</th>
+      </tr>
+    </thead>
+    <tbody id="price-table-body">
+      <!-- Isi akan diisi dengan JS -->
+    </tbody>
+  </table>
+  <button id="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+  const validUser = {
+    username: 'MUBIN',
+    password: 'Mubin22081998'
+  };
+
+  const data = [
+    {No:1, Name:"Natural Blue Topaz", Weight:"3,15", Shape:"Octagon", Comment:"IRR (Common)", Origin:"Brazil", Memo:"GLI", CaratPrice:"Rp850.000", Price:"Rp2.677.500", BuyBack:"Rp1.874.250"},
+    {No:2, Name:"Natural Blue Topaz", Weight:"5,78", Shape:"Octagon", Comment:"IRR (Common)", Origin:"Brazil", Memo:"GLI", CaratPrice:"Rp850.000", Price:"Rp4.913.000", BuyBack:"Rp3.439.100"},
+    {No:3, Name:"Natural Blue Topaz", Weight:"1,41", Shape:"Rectangle Cushion", Comment:"CO", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp850.000", Price:"Rp1.198.500", BuyBack:"Rp838.950"},
+    {No:4, Name:"Natural Blue Topaz", Weight:"1,99", Shape:"Cushion", Comment:"CO", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp850.000", Price:"Rp1.691.500", BuyBack:"Rp1.184.050"},
+    {No:5, Name:"Natural Blue Topaz", Weight:"1,75", Shape:"Cushion", Comment:"CO", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp850.000", Price:"Rp1.487.500", BuyBack:"Rp1.041.250"},
+    {No:6, Name:"Natural Blue Topaz", Weight:"1,53", Shape:"Cushion", Comment:"CO", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp850.000", Price:"Rp1.300.500", BuyBack:"Rp910.350"},
+    {No:7, Name:"Natural Blue Topaz", Weight:"5,06", Shape:"Rectangle Octagon", Comment:"IRR", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp850.000", Price:"Rp4.301.000", BuyBack:"Rp3.010.700"},
+    {No:8, Name:"Natural Blue Topaz", Weight:"5,01", Shape:"Rectangle Cushion", Comment:"IRR", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp850.000", Price:"Rp4.258.500", BuyBack:"Rp2.980.950"},
+    {No:9, Name:"Natural Blue Topaz", Weight:"3,98", Shape:"Pear", Comment:"IRR", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp850.000", Price:"Rp3.383.000", BuyBack:"Rp2.368.100"},
+    {No:10, Name:"Natural Colorless Topaz", Weight:"1,52", Shape:"Round", Comment:"No Treated", Origin:"Brazil", Memo:"GLI", CaratPrice:"Rp850.000", Price:"Rp1.292.000", BuyBack:"Rp904.400"},
+    {No:11, Name:"Natural Colorless Topaz", Weight:"1,44", Shape:"Round", Comment:"No Treated", Origin:"Brazil", Memo:"GLI", CaratPrice:"Rp850.000", Price:"Rp1.224.000", BuyBack:"Rp856.800"},
+    {No:12, Name:"Natural Prasiolite (Quartz)", Weight:"4,45", Shape:"Triangle", Comment:"None", Origin:"Brazil", Memo:"GLI", CaratPrice:"Rp850.000", Price:"Rp3.782.500", BuyBack:"Rp2.647.750"},
+    {No:13, Name:"Natural Prasiolite (Quartz)", Weight:"4,21", Shape:"Triangle", Comment:"None", Origin:"Brazil", Memo:"GLI", CaratPrice:"Rp850.000", Price:"Rp3.578.500", BuyBack:"Rp2.504.950"},
+    {No:14, Name:"Natural Golden Citrine", Weight:"10,26", Shape:"Oval", Comment:"NTE", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp350.000", Price:"Rp3.591.000", BuyBack:"Rp2.513.700"},
+    {No:15, Name:"Natural Golden Citrine", Weight:"8,35", Shape:"Oval", Comment:"NTE", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp350.000", Price:"Rp2.922.500", BuyBack:"Rp2.045.750"},
+    {No:16, Name:"Natural Madeira Citrine", Weight:"9,95", Shape:"Oval", Comment:"NTE", Origin:"Brazil", Memo:"JAVA", CaratPrice:"Rp350.000", Price:"Rp3.482.500", BuyBack:"Rp2.437.750"},
+    {No:17, Name:"Natural Hiddenite", Weight:"4,61", Shape:"Pear", Comment:"CO", Origin:"Afganistan", Memo:"JAVA", CaratPrice:"Rp850.000", Price:"Rp3.918.500", BuyBack:"Rp2.742.950"},
+    {No:18, Name:"Natural Emerald", Weight:"3,48", Shape:"Oval", Comment:"CO", Origin:"Colombia", Memo:"Ganda Lap", CaratPrice:"Rp850.000", Price:"Rp2.958.000", BuyBack:"Rp2.070.600"},
+    {No:19, Name:"Natural Emerald", Weight:"2,76", Shape:"Rectangle Octagon", Comment:"CO", Origin:"Colombia", Memo:"Ganda Lap", CaratPrice:"Rp850.000", Price:"Rp2.346.000", BuyBack:"Rp1.642.200"},
+    {No:20, Name:"Natural Blue Zircon", Weight:"2,80", Shape:"Oval Mix Cut", Comment:"NTE", Origin:"Cambodia", Memo:"GIG", CaratPrice:"Rp2.000.000", Price:"Rp5.600.000", BuyBack:"Rp3.920.000"},
+    {No:21, Name:"Natural Green Topaz", Weight:"2,05", Shape:"Cushion Mix Cut", Comment:"CO", Origin:"Brazil", Memo:"GIG", CaratPrice:"Rp1.250.000", Price:"Rp2.562.500", BuyBack:"Rp1.793.750"},
+    {No:22, Name:"Natural Green Apatite", Weight:"1,30", Shape:"Octagon Step Cut", Comment:"NTE", Origin:"Brazil", Memo:"JGR", CaratPrice:"Rp850.000", Price:"Rp1.105.000", BuyBack:"Rp773.500"},
+    {No:23, Name:"Natural White Sapphire", Weight:"1,87", Shape:"Oval Mix Cut", Comment:"NH", Origin:"Sri Lanka", Memo:"CGL", CaratPrice:"Rp45.000.000", Price:"Rp84.150.000", BuyBack:"Rp58.905.000"},
+    {No:24, Name:"Natural Yellow Topaz", Weight:"4,82", Shape:"Cushion", Comment:"No Treated", Origin:"Brazil", Memo:"GLI", CaratPrice:"Rp3.000.000", Price:"Rp14.460.000", BuyBack:"Rp10.122.000"},
+  ];
+
+  function login() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+
+    if(username === validUser.username && password === validUser.password){
+      errorMsg.textContent = '';
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('price-list').style.display = 'block';
+      renderTable();
+    } else {
+      errorMsg.textContent = 'Username atau password salah!';
+    }
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('price-table-body');
+    tbody.innerHTML = ''; // kosongkan dulu
+    data.forEach(item => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${item.No}</td>
+        <td>${item.Name}</td>
+        <td>${item.Weight}</td>
+        <td>${item.Shape}</td>
+        <td>${item.Comment}</td>
+        <td>${item.Origin}</td>
+        <td>${item.Memo}</td>
+        <td>${item.CaratPrice}</td>
+        <td>${item.Price}</td>
+        <td>${item.BuyBack}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function logout() {
+    document.getElementById('price-list').style.display = 'none';
+    document.getElementById('login-form').style.display = 'block';
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    document.getElementById('error-msg').textContent = '';
+  }
+</script>
+
+</body>
+</html>
